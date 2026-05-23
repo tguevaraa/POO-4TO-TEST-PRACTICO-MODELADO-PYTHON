@@ -1,24 +1,28 @@
 @startuml
 
-' Relación de ejemplo entre entidades
-' - asociación: --
-' - agregación: o--
-' - composición: *--
-' - herencia/generalización: <|--
-
-class Persona {
-  - nombre: str
+class persona {
+  + nombre: str
+  + __init__(nombre: str)
 }
 
-class Estudiante {
-  - matricula: str
-  + calcular_promedio(): float
+class turno {
+  - _elementos: list
+  + __init__()
+  + push(elemento: persona): void
+  + pop(): persona
+  + isEmpty(): bool
 }
 
-class Asignatura {
+class CajaAtencion {
+  + turno: turno
+  + __init__()
+  + agregar_persona(persona: persona): void
+  + atender_persona(): persona
+  + esta_vacia(): bool
+  + proximo_turno(): persona
 }
 
-Estudiante "1" -- "*" Asignatura : cursa
-Persona <|-- Estudiante
+CajaAtencion *-- turno : contiene
+turno o-- persona : almacena
 
 @enduml
